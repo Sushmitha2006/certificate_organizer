@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CertiVault | Certificate Organizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✦</span> CertiVault</div>
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav-item" data-page="certificates">▤ <span>My Certificates</span></button>
+    <button class="nav-item" data-page="add">＋ <span>Add Certificate</span></button>
+    <div class="sidebar-note">
+      <div class="note-icon">🔐</div>
+      <strong>Your achievements, organized.</strong>
+      <p>Keep your learning journey in one place.</p>
+    </div>
+    <div class="sidebar-footer">CERTIVAULT · PERSONAL SPACE</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL CERTIFICATE WALLET</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <button class="primary-btn" id="headerAdd">＋ Add certificate</button>
+    </header>
+
+    <section id="dashboardPage" class="page">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow light">YOUR ACHIEVEMENTS MATTER</p>
+          <h2>Every certificate tells<br> a story of progress.</h2>
+          <p>Collect, organize and celebrate everything you've learned.</p>
+          <button class="welcome-btn" id="welcomeAdd">Add your first certificate →</button>
+        </div>
+        <div class="welcome-art">🏆</div>
+      </div>
+
+      <div class="stats">
+        <article class="stat-card"><div class="stat-icon purple">▤</div><p>Total certificates</p><h3 id="totalCount">0</h3><small>All your achievements</small></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><p>Categories</p><h3 id="categoryCount">0</h3><small>Areas of achievement</small></article>
+        <article class="stat-card"><div class="stat-icon orange">↗</div><p>This year</p><h3 id="yearCount">0</h3><small>Certificates added this year</small></article>
+      </div>
+
+      <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Recent certificates</h2></div><button class="text-btn" id="viewAll">View all →</button></div>
+      <div id="recentGrid" class="certificate-grid"></div>
+    </section>
+
+    <section id="certificatesPage" class="page hidden">
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search certificates or organizations...">
+        <select id="categoryFilter"><option value="">All categories</option></select>
+      </div>
+      <div id="allGrid" class="certificate-grid"></div>
+    </section>
+
+    <section id="addPage" class="page hidden">
+      <div class="form-card">
+        <div class="form-heading"><div class="form-icon">✧</div><div><h2>Add a certificate</h2><p>Enter the details and attach your certificate file.</p></div></div>
+        <form id="certificateForm">
+          <div class="form-grid">
+            <label>Certificate name *<input id="certName" required maxlength="90" placeholder="e.g. Java Programming"></label>
+            <label>Issuing organization *<input id="organization" required maxlength="90" placeholder="e.g. Infosys Springboard"></label>
+            <label>Category *
+              <select id="category" required>
+                <option value="">Choose a category</option>
+                <option>Technical</option><option>Internship</option><option>Workshop</option>
+                <option>Hackathon</option><option>Academic</option><option>Sports</option><option>Other</option>
+              </select>
+            </label>
+            <label>Issue date<input id="issueDate" type="date"></label>
+            <label>Certificate ID<input id="certificateId" maxlength="60" placeholder="Optional certificate ID"></label>
+            <label>Certificate file<input id="certificateFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp"></label>
+          </div>
+          <p class="file-help">Accepted formats: PDF, PNG, JPG and WEBP. Files are stored in this browser using LocalStorage; avoid uploading sensitive documents.</p>
+          <div class="form-actions"><button type="reset" class="secondary-btn">Clear</button><button type="submit" class="primary-btn">Save certificate</button></div>
+        </form>
+      </div>
+    </section>
+
+    <footer>Made to keep your achievements close · CertiVault</footer>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <div id="previewModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div id="previewContent"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
